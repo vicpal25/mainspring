@@ -289,3 +289,22 @@ describe("pinned Node", () => {
     expect(outcomes()[0]).toMatchObject({ outcome: "bypassed" });
   });
 });
+
+describe("settings.json", () => {
+  interface Settings {
+    env: Record<string, string>;
+    hooks: Record<string, { hooks: { command: string; timeout: number }[] }[]>;
+  }
+  const text = readFileSync(path.join(source, ".claude/settings.json"), "utf8");
+  const settings = JSON.parse(text) as Settings;
+
+  it("keeps agent teams off by default", () => {
+    expect(settings.env["CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"]).toBe("0");
+  });
+
+  it.each(["Stop", "TaskCompleted", "TeammateIdle"])("gives %s longer than the check", (event) => {
+    const handler = settings.hooks[event]?.[0]?.hooks[0];
+    expect(handler?.command).toContain("gate.sh");
+    expect(handler?.timeout).toBeGreaterThan(280);
+  });
+});

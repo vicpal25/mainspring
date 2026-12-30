@@ -49,7 +49,7 @@ try {
 
 function main() {
   switch (event) {
-    case "PreToolUse": // Only editing tools, see settings.json.
+    case "PreToolUse": // Only tools that can change files, see settings.json.
       if (agentKey) markAgent("active");
       return;
     case "SubagentStop":

@@ -1,0 +1,28 @@
+{
+  "id": "03-developing-story",
+  "description": "One story whose facts change over three days.",
+  "articles": [
+    {
+      "id": "probe-1",
+      "url": "https://daily.example.com/probe-1",
+      "headline": "Lunar probe loses contact after landing",
+      "excerpt": "Controllers are waiting for a signal.",
+      "publishedAt": "2026-02-04T12:00:00Z"
+    },
+    {
+      "id": "probe-2",
+      "url": "https://wire.example.net/probe-2",
+      "headline": "Engineers trace silent Moon lander to tilted antenna",
+      "excerpt": "The craft appears to be resting on its side.",
+      "publishedAt": "2026-02-05T15:00:00Z"
+    },
+    {
+      "id": "probe-3",
+      "url": "https://metro.example.org/probe-3",
+      "headline": "Moon lander phones home after two-day silence",
+      "excerpt": "A change in sunlight revived its batteries.",
+      "publishedAt": "2026-02-06T09:00:00Z"
+    }
+  ],
+  "expectedGroups": [["probe-1", "probe-2", "probe-3"]]
+}

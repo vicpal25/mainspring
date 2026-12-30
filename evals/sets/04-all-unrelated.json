@@ -1,0 +1,35 @@
+{
+  "id": "04-all-unrelated",
+  "description": "No two articles belong together.",
+  "articles": [
+    {
+      "id": "bakery-1",
+      "url": "https://metro.example.org/bakery-1",
+      "headline": "Bakery wins national bread prize",
+      "excerpt": "Judges praised its slow fermentation.",
+      "publishedAt": "2026-02-07T08:00:00Z"
+    },
+    {
+      "id": "tunnel-1",
+      "url": "https://daily.example.com/tunnel-1",
+      "headline": "Rail tunnel reaches halfway point",
+      "excerpt": "The boring machine has cut 6 km of rock.",
+      "publishedAt": "2026-02-07T09:00:00Z"
+    },
+    {
+      "id": "vaccine-1",
+      "url": "https://wire.example.net/vaccine-1",
+      "headline": "Trial begins for new malaria vaccine",
+      "excerpt": "The study will enrol 3,000 volunteers.",
+      "publishedAt": "2026-02-07T10:00:00Z"
+    },
+    {
+      "id": "chess-1",
+      "url": "https://metro.example.org/chess-1",
+      "headline": "Teenager becomes chess grandmaster",
+      "excerpt": "She completed the final norm on Friday.",
+      "publishedAt": "2026-02-07T11:00:00Z"
+    }
+  ],
+  "expectedGroups": [["bakery-1"], ["tunnel-1"], ["vaccine-1"], ["chess-1"]]
+}

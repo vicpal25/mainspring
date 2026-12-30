@@ -1,0 +1,28 @@
+{
+  "id": "01-same-event-different-words",
+  "description": "Two reports of one event that share few headline words.",
+  "articles": [
+    {
+      "id": "quake-1",
+      "url": "https://daily.example.com/quake-1",
+      "headline": "Magnitude 5.8 earthquake shakes coastal towns",
+      "excerpt": "Residents felt the tremor shortly before dawn.",
+      "publishedAt": "2026-02-02T06:10:00Z"
+    },
+    {
+      "id": "quake-2",
+      "url": "https://metro.example.org/quake-2",
+      "headline": "Shoreline communities jolted awake by early tremor",
+      "excerpt": "Seismologists put the strength at 5.8.",
+      "publishedAt": "2026-02-02T07:25:00Z"
+    },
+    {
+      "id": "ferry-1",
+      "url": "https://wire.example.net/ferry-1",
+      "headline": "Ferry operator adds electric vessel",
+      "excerpt": "The new boat will charge at the dock between crossings.",
+      "publishedAt": "2026-02-02T08:00:00Z"
+    }
+  ],
+  "expectedGroups": [["quake-1", "quake-2"], ["ferry-1"]]
+}

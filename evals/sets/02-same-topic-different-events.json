@@ -1,0 +1,28 @@
+{
+  "id": "02-same-topic-different-events",
+  "description": "Similar headlines about separate events that must stay apart.",
+  "articles": [
+    {
+      "id": "outage-north-1",
+      "url": "https://daily.example.com/outage-north-1",
+      "headline": "Power cut hits northern district",
+      "excerpt": "A failed transformer left 4,000 homes without power.",
+      "publishedAt": "2026-02-03T18:00:00Z"
+    },
+    {
+      "id": "outage-north-2",
+      "url": "https://wire.example.net/outage-north-2",
+      "headline": "Transformer failure darkens 4,000 homes in north",
+      "excerpt": "Crews expect to restore supply overnight.",
+      "publishedAt": "2026-02-03T19:10:00Z"
+    },
+    {
+      "id": "outage-south-1",
+      "url": "https://metro.example.org/outage-south-1",
+      "headline": "Power cut hits southern district",
+      "excerpt": "A storm brought down lines serving 900 homes.",
+      "publishedAt": "2026-02-03T18:30:00Z"
+    }
+  ],
+  "expectedGroups": [["outage-north-1", "outage-north-2"], ["outage-south-1"]]
+}

@@ -1,0 +1,49 @@
+# Receives Claude Code telemetry on localhost and writes it to ./telemetry (gitignored).
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # Drop anything that identifies the account or machine before it reaches disk.
+  attributes/anonymize:
+    actions:
+      - { key: user.email, action: delete }
+      - { key: user.id, action: delete }
+      - { key: user.account_uuid, action: delete }
+      - { key: user.account_id, action: delete }
+      - { key: organization.id, action: delete }
+      - { key: host.name, action: delete }
+      - { key: host.id, action: delete }
+  resource/anonymize:
+    attributes:
+      - { key: user.email, action: delete }
+      - { key: user.id, action: delete }
+      - { key: user.account_uuid, action: delete }
+      - { key: user.account_id, action: delete }
+      - { key: organization.id, action: delete }
+      - { key: host.name, action: delete }
+      - { key: host.id, action: delete }
+
+exporters:
+  file/metrics:
+    path: /telemetry/metrics.jsonl
+    append: true
+  file/logs:
+    path: /telemetry/logs.jsonl
+    append: true
+
+service:
+  telemetry:
+    metrics:
+      level: none
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [attributes/anonymize, resource/anonymize]
+      exporters: [file/metrics]
+    logs:
+      receivers: [otlp]
+      processors: [attributes/anonymize, resource/anonymize]
+      exporters: [file/logs]

@@ -16,7 +16,9 @@
     "format": "prettier --write .",
     "build:web": "pnpm --filter @mainspring/web build",
     "dev:web": "pnpm --filter @mainspring/web dev",
-    "evals": "pnpm --filter @mainspring/evals start"
+    "evals": "pnpm --filter @mainspring/evals start",
+    "check:scope": "node scripts/check-scope.ts",
+    "test:hooks:live": "node .claude/hooks/live-check.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -112,10 +112,14 @@ if (session.error) stop(`Claude Code did not start: ${session.error.message}`);
 const ended = new Date().toISOString();
 await sleep(3000); // Lets the collector write the last batch.
 
+const usage = readUsage(read(path.join(root, "telemetry/metrics.jsonl")), runId);
+if (session.status !== 0 && !usage) {
+  stop("Claude Code closed with an error before doing any work, so no run log was written.");
+}
 const log = renderLog(
   read(path.join(root, "experiments/run-log.template.md")),
   { feature, arm, model, effort, baseCommit, started, ended },
-  readUsage(read(path.join(root, "telemetry/metrics.jsonl")), runId),
+  usage,
   parseLines<GateRecord>(read(gateLog)),
 );
 mkdirSync(runsDir, { recursive: true });

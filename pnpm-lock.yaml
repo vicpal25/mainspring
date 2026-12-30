@@ -213,11 +213,53 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12))
 
+  apps/cluster:
+    dependencies:
+      '@mainspring/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+
+  apps/ingest:
+    dependencies:
+      '@mainspring/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+
+  apps/writer:
+    dependencies:
+      '@mainspring/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+
   packages/contracts:
     dependencies:
       zod:
         specifier: 4.6.7
         version: 4.6.7
+
+  packages/fixtures:
+    dependencies:
+      '@mainspring/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
+  tests/integration:
+    dependencies:
+      '@mainspring/cluster':
+        specifier: workspace:*
+        version: link:../../apps/cluster
+      '@mainspring/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@mainspring/fixtures':
+        specifier: workspace:*
+        version: link:../../packages/fixtures
+      '@mainspring/ingest':
+        specifier: workspace:*
+        version: link:../../apps/ingest
+      '@mainspring/writer':
+        specifier: workspace:*
+        version: link:../../apps/writer
 
 packages:
 

@@ -262,7 +262,9 @@ describe("pinned Node", () => {
     mkdirSync(bin);
     writeFileSync(path.join(bin, "node"), "#!/bin/sh\necho v18.19.0\n");
     chmodSync(path.join(bin, "node"), 0o755);
-    return `${bin}:/usr/bin:/bin`;
+    // pnpm may be installed apart from Node, as it is in CI.
+    const pnpm = execFileSync("sh", ["-c", "command -v pnpm"], { encoding: "utf8" }).trim();
+    return `${bin}:${path.dirname(pnpm)}:/usr/bin:/bin`;
   }
 
   it("is used even when Node 18 is first on PATH", () => {
